@@ -10,15 +10,15 @@ This is a repository documenting and tracking my learnings and progress in this 
 
 ## Tools and Technologies setup:
 ### 1. Python:
-Python is a high level, interpreted, object oriented, general purpose programming language which was released in 1991. It has simplistic syntaxs which was designed for easy readability and understanding. Since it is an interpreted language, the code is executed line by line instead of compilation step in the beginning making prototying and debugging faster and easier.
+Python is a high-level, interpreted, general-purpose programming language that was first released in 1991. It has a simple and readable syntax, which makes it relatively easy to learn and understand. Python supports multiple programming paradigms, including object-oriented and procedural programming. Its readable syntax and extensive libraries make it useful for application development, automation, data analysis and artificial intelligence.
 
 #### Download and setup:
-For downloading the specific Python version used in this project, visit: https://www.python.org/downloads/release/python-31210/. If not other versions of Python can also be downloaded from the official website.
+To download the specific Python version used in this project, visit: https://www.python.org/downloads/release/python-31210/. Alternatively, other versions of Python can also be downloaded from the official website.
 
-After Python is downloaded follow the instructions for the installation process as instructed. After the installation is done it can be checked whether or not Python has been installed on the device by running **"python --version"** on the terminal.
+After downloading Python follow the instructions for the installation process as instructed. After the installation is done it can be checked whether or not Python has been installed on the device by running **"python --version"** or **"python3 --version"** on the terminal.
 
 ### 2. Poetry:
-Poetry is a Python dependency management and packaging tool that handels installing dependences, managing virtual environments and publishing packages all done through one single file **"pyproject.toml"**. Poetry requires Python version 3.10+ in order to work and it works on Linux, MacOS and Windows.
+Poetry is a Python dependency management and packaging tool that handles installing dependencies, managing virtual environments and packaging Python projects. It uses the **"pyproject.toml"** file to store project configuration and dependency information, while **"poetry.lock"** records the exact versions of the installed dependencies. Poetry supports Linux, macOS and Windows.
 
 #### Download and setup:
 If pipx is available then the following commands can be run in the terminal one line at a time for Poetry installation:
@@ -36,21 +36,21 @@ python -m pip install --user poetry
 After Poetry is installed it can be verified by running **"poetry --version"** on the terminal
 
 ### 3. Git:
-Git is a distributed version control system that helps to manage and track the changes that have been made in code over time. It allows different people/developers to work on the same project, make changes to it and also see the previous versions of the same project.
+Git is a distributed version control system that helps developers track and manage changes to their code over time. It allows multiple developers to collaborate on the same project, keep track of different versions and restore previous versions when needed.
 
 #### Download and setup:
-For downloading Git on windows, visit: https://git-scm.com/install/windows. The download links for other operating systems can also be found within the same link. 
+To download Git on windows, visit: https://git-scm.com/install/windows. The download links for other operating systems can also be found within the same link. 
 
 After Git is downloaded follow the instructions for the installation process as instructed. After the installation is done it can be checked whether or not Git has been installed on the device by running **"git --version"** on the terminal
 
 ### 4. Visual Studio Code:
-Visual Studio Code or VS Code is a free, cross-platform source code editor developed by Microsoft for Linux, MacOS and Windows. It includes all the features that a source code editor requires such as debugging, syntax highlighting, code refractoring and embedded version control with the help of Git.
+Visual Studio Code, also known as VS Code, is a free, cross-platform source code editor developed by Microsoft for Windows, macOS and Linux. It provides useful features for software development, including syntax highlighting, debugging, code refactoring and integrated version control through Git.
 
 #### Download and setup:
-For downloading Visual Studio Code, visit: https://code.visualstudio.com/download. After VS Code is downloaded follow the instructions for the installation process as instructed. Once its done VS Code will be ready for use.
+To download Visual Studio Code, visit: https://code.visualstudio.com/download. After VS Code is downloaded follow the instructions for the installation process as instructed. Once it's done VS Code will be ready for use.
 
 ## Weekly objectives:
-### Week 1, Development and Environment Setup :
+### Week 1, Development and Environment Setup
 #### Main objective of Week 1:
 To build a clean backend development base before moving forward to working with the frameworks.
 
