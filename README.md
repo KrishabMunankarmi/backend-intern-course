@@ -54,10 +54,24 @@ To download Visual Studio Code, visit: https://code.visualstudio.com/download. A
 #### Main objective of Week 1:
 To build a clean backend development base before moving forward to working with the frameworks.
 
-#### Tools and Technologies needed on Week 1:
+#### Tools and Technologies introduced on Week 1:
 - Python
 - Git
 - Poetry
 - VS Code
 - Terminal
 - .env files
+
+#### Practical work of Week 1:
+During Week 1, a clean backend development environment was set up, including a properly structured repository with organized folders. A **pyproject.toml** file was created to manage project configuration and dependencies. Along with that, a **.gitignore** file was created to prevent Git from tracking unwanted or sensitive files, such as ".env" files and Python cache files.
+
+A command-line Task Tracker was also developed using Python. The application allowed users to manage tasks through a menu displayed in the terminal. Users could perform the necessary CRUD operations, including adding, viewing, updating, and deleting tasks.
+
+### Week 2, FastAPI and Starlette fundamentals
+#### Main objective of Week 2:
+
+
+#### Tools and Technologies introduced on Week 2:
+
+
+#### Practical work of Week 2:
