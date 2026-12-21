@@ -1,5 +1,10 @@
 #Environment Variables
 .env
 .env.*
-.DS_Store
 !.env.example
+
+#Python cache files
+__pycache__/
+
+#MacOS system files
+.DS_Store
