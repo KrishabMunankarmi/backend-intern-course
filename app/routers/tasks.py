@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, BackgroundTasks
 from pydantic import BaseModel
 
 router = APIRouter()
@@ -11,6 +11,10 @@ class TaskUpdate(BaseModel):
     title: str = None
     completed: bool = None
 
+def write_audit_log(message: str):
+    with open("audit.log", "a") as file:
+        file.write(message + "\n")
+
 tasks = []
 next_task_id = 1
 
@@ -19,7 +23,7 @@ def get_tasks():
     return tasks
 
 @router.post("/tasks", status_code=201)
-def create_task(task: Task):
+def create_task(task: Task, background_tasks: BackgroundTasks):
     global next_task_id
 
     task_data = task.model_dump()
@@ -27,6 +31,10 @@ def create_task(task: Task):
     next_task_id += 1
     
     tasks.append(task_data)
+    background_tasks.add_task(
+        write_audit_log,
+        f"Created task: {task_data["title"]}"
+    )
     return task_data
 
 @router.get("/tasks/{task_id}")
