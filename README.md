@@ -15,7 +15,7 @@ Python is a high-level, interpreted, general-purpose programming language that w
 #### Download and setup:
 To download the specific Python version used in this project, visit: https://www.python.org/downloads/release/python-31210/. Alternatively, other versions of Python can also be downloaded from the official website.
 
-After downloading Python follow the instructions for the installation process as instructed. After the installation is done it can be checked whether or not Python has been installed on the device by running **"python --version"** or **"python3 --version"** on the terminal.
+After installation, Python can be verified by running **"python --version"** or **"python3 --version"** in the terminal, depending on the operating system and installation configuration.
 
 ### 2. Poetry:
 Poetry is a Python dependency management and packaging tool that handles installing dependencies, managing virtual environments and packaging Python projects. It uses the **"pyproject.toml"** file to store project configuration and dependency information, while **"poetry.lock"** records the exact versions of the installed dependencies. Poetry supports Linux, macOS and Windows.
@@ -39,7 +39,7 @@ After Poetry is installed it can be verified by running **"poetry --version"** o
 Git is a distributed version control system that helps developers track and manage changes to their code over time. It allows multiple developers to collaborate on the same project, keep track of different versions and restore previous versions when needed.
 
 #### Download and setup:
-To download Git on windows, visit: https://git-scm.com/install/windows. The download links for other operating systems can also be found within the same link. 
+To download Git on Windows, visit: https://git-scm.com/install/windows. The download links for other operating systems can also be found within the same link. 
 
 After Git is downloaded follow the instructions for the installation process as instructed. After the installation is done it can be checked whether or not Git has been installed on the device by running **"git --version"** on the terminal
 
@@ -69,9 +69,21 @@ A command-line Task Tracker was also developed using Python. The application all
 
 ### Week 2, FastAPI and Starlette fundamentals
 #### Main objective of Week 2:
-
+To understand FastAPI for API development and Starlette as the lower-level ASGI foundation.
 
 #### Tools and Technologies introduced on Week 2:
-
+- FastAPI
+- Starlette 
+- Uvicorn
+- Pydantic
+- python-dotenv
+- HTTPX
 
 #### Practical work of Week 2:
+During Week 2, a REST API for the TaskFlow Task Management System was developed using FastAPI. The API supports CRUD operations, allowing users to create, view, update, and delete tasks through different HTTP endpoints.
+
+Pydantic models were used for request data validation, while HTTP status codes and custom exception handling were implemented to manage successful requests and errors consistently. The application was also organized using FastAPI's APIRouter to keep the task-related endpoints separate from the main application file.
+
+Starlette concepts were explored and implemented, including middleware for request logging and response-time measurement, as well as background tasks for writing audit logs when new tasks are created.
+
+HTTPX was used to test the API endpoints programmatically, including health checks and task operations. The basics of ASGI, Uvicorn, asynchronous execution, dependencies, and application lifespan were also covered.
