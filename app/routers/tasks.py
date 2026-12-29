@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select
 from app.database import get_db
 from app.models import Task as TaskModel
+from app.mongodb import activities_collection
 
 router = APIRouter()
 
@@ -15,10 +16,12 @@ class TaskUpdate(BaseModel):
     title: str | None = None
     completed: bool | None = None
 
-def write_audit_log(message: str):
-    with open("audit.log", "a") as file:
-        file.write(message + "\n")
-
+def write_audit_log(task_id: int, title: str):
+    activities_collection.insert_one({
+        "action": "task_created",
+        "task_id": task_id,
+        "title": title
+    })
 
 @router.get("/tasks")
 def get_tasks(db: Session = Depends(get_db)):
@@ -35,7 +38,8 @@ def create_task(task: Task, background_tasks: BackgroundTasks, db: Session = Dep
 
     background_tasks.add_task(
         write_audit_log,
-        f"Created task: {db_task.title}"
+        db_task.id,
+        db_task.title
     )
 
     return db_task
