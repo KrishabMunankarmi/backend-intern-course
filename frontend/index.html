@@ -83,7 +83,7 @@
               <h1 class="page-title">TaskFlow Dashboard</h1>
             </div>
             <div class="col-auto ms-auto">
-              <button type="button" class="btn btn-primary " data-bs-toggle="modal" data-bs-target="#modal-task" aria-label="New task"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New task</button>
+              <button type="button" class="btn btn-primary" id="new-task-btn" data-bs-toggle="modal" data-bs-target="#modal-task" aria-label="New task"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New task</button>
             </div>
           </div>
         </div>
@@ -150,21 +150,35 @@
               </div>
             </div>
 
-            <!-- ===== All tasks table ===== -->
-            <div class="col-12" id="all-tasks">
-              <div class="card">
-                <div class="card-header">
-                  <h2 class="card-title">All Tasks</h2>
-                  <div class="card-actions text-secondary">Demo data: 8 of 24 tasks</div>
-                </div>
-                <div class="table-responsive">
-                  <table class="table table-vcenter card-table">
-                    <thead><tr><th>Task</th><th>Category</th><th>Assignee</th><th>Priority</th><th>Status</th><th>Due date</th></tr></thead>
-                    <tbody id="all-tasks-body"></tbody>
-                  </table>
-                </div>
-              </div>
+            
+        <!-- ===== All tasks table ===== -->
+        <div class="col-12" id="all-tasks">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">All Tasks</h2>
+              <div class="card-actions text-secondary">Tasks from database</div>
             </div>
+
+            <div class="table-responsive">
+              <table class="table table-vcenter card-table">
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Category</th>
+                    <th>Assignee</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Due date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="all-tasks-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
 
             <!-- ===== My Tasks, In Progress, Completed ===== -->
             <div class="col-lg-4" id="my-tasks">
@@ -271,10 +285,10 @@
           </div>
         </div>
       </div>
-      <div class="modal-footer"><span class="text-secondary me-auto">Demo only: tasks are not saved yet.</span>
-        <button type="button" class="btn" data-bs-dismiss="modal">Cancel</button>
-        <button type="submit" class="btn btn-primary">Create task</button>
-      </div>
+      <div class="modal-footer">
+      <button type="button" class="btn" data-bs-dismiss="modal">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="task-submit-btn">Create task</button>
+    </div>
     </form>
   </div>
 </div>

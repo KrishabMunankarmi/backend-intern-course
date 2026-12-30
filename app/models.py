@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, Boolean, String, ForeignKey
+from sqlalchemy import Column, Integer, String, ForeignKey, Date
 from sqlalchemy.orm import relationship
 from app.database import Base
 
@@ -19,7 +19,11 @@ class Task(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, nullable=False)
-    completed = Column(Boolean, default=False, nullable=False)
+    description = Column(String, nullable=True)
+    category = Column(String, nullable=True)
+    priority = Column(String, nullable=True)
+    status = Column(String, default="Pending", nullable=False)
+    due_date = Column(Date, nullable=True)
 
     user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     user = relationship("User", back_populates="tasks")

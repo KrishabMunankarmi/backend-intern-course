@@ -5,16 +5,27 @@ from sqlalchemy import select
 from app.database import get_db
 from app.models import Task as TaskModel
 from app.mongodb import activities_collection
+from datetime import date
+from typing import Literal
 
 router = APIRouter()
 
 class Task(BaseModel):
     title: str
-    completed: bool = False
+    description: str | None = None
+    category: str | None = None
+    priority: Literal["Low", "Medium", "High"] | None = None
+    status: Literal["Pending", "In Progress", "Completed"] = "Pending"
+    due_date: date | None = None
+
 
 class TaskUpdate(BaseModel):
     title: str | None = None
-    completed: bool | None = None
+    description: str | None = None
+    category: str | None = None
+    priority: Literal["Low", "Medium", "High"] | None = None
+    status: Literal["Pending", "In Progress", "Completed"] | None = None
+    due_date: date | None = None
 
 def write_audit_log(task_id: int, title: str):
     activities_collection.insert_one({
@@ -85,8 +96,8 @@ def replace_task(
     if task is None:
         raise HTTPException(status_code=404, detail="Task not found")
 
-    task.title = updated_task.title
-    task.completed = updated_task.completed
+    for key, value in updated_task.model_dump().items():
+        setattr(task, key, value)
 
     db.commit()
     db.refresh(task)
