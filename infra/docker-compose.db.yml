@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: backend_pass
       POSTGRES_DB: backend_db
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
 
   
   mongo:

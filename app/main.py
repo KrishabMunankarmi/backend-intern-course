@@ -3,6 +3,10 @@ from fastapi.responses import JSONResponse
 from app.routers import tasks
 import time
 
+from sqlalchemy import text
+from app.database import engine
+from app.mongodb import client
+
 app = FastAPI()
 app.include_router(tasks.router)
 
@@ -30,4 +34,37 @@ def root():
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    databases = {}
+
+    #Checking PostgreSQL
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+        databases["postgresql"] = "healthy"
+    except Exception:
+        databases["postgresql"] = "not healthy"
+
+
+    #Checking MongoDB
+    try:
+        client.admin.command("ping")
+        databases["mongodb"] = "healthy"
+    except Exception:
+        databases["mongodb"] = "not healthy"
+
+
+    overall_status = (
+        "healthy"
+        if all(value == "healthy" for value in databases.values())
+        else "unhealthy"
+    )
+
+    status_code = 200 if overall_status == "healthy" else 503
+
+    return JSONResponse(
+        status_code = status_code,
+        content = {
+            "status": overall_status,
+            "databases": databases
+        }
+    )

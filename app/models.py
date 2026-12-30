@@ -1,5 +1,18 @@
-from sqlalchemy import Column, Integer, Boolean, String
+from sqlalchemy import Column, Integer, Boolean, String, ForeignKey
+from sqlalchemy.orm import relationship
 from app.database import Base
+
+class User(Base):
+    __tablename__ = "users"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    email = Column(String, unique=True, nullable=False)
+
+    tasks = relationship("Task", back_populates="user")
+
+    memberships = relationship("Membership", back_populates="user")
+
 
 class Task(Base):
     __tablename__ = "tasks"
@@ -8,3 +21,31 @@ class Task(Base):
     title = Column(String, nullable=False)
     completed = Column(Boolean, default=False, nullable=False)
 
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    user = relationship("User", back_populates="tasks")
+
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=True)
+    project = relationship("Project", back_populates="tasks")
+
+
+class Project(Base):
+    __tablename__ = "projects"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    description = Column(String, nullable=True)
+
+    tasks = relationship("Task", back_populates="project")
+
+    memberships = relationship("Membership", back_populates="project")
+
+
+class Membership(Base):
+    __tablename__ = "memberships"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
+
+    user = relationship("User", back_populates="memberships")
+    project = relationship("Project", back_populates="memberships")

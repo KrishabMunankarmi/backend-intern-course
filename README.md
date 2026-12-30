@@ -7,6 +7,21 @@ This is a repository documenting and tracking my learnings and progress in this 
 - Poetry (2.5.3)
 - Git (2.50.1)
 - Visual Studio Code
+- Terminal
+- FastAPI
+- Starlette
+- Pydantic
+- Uvicorn
+- HTTPX
+- python-dotenv
+- Docker and Docker Compose
+- PostgreSQL
+- SQLAlchemy
+- Alembic
+- MongoDB
+- PyMongo
+- DBeaver
+- MongoDB Compass
 
 ## Tools and Technologies setup:
 ### 1. Python:
@@ -87,3 +102,29 @@ Pydantic models were used for request data validation, while HTTP status codes a
 Starlette concepts were explored and implemented, including middleware for request logging and response-time measurement, as well as background tasks for writing audit logs when new tasks are created.
 
 HTTPX was used to test the API endpoints programmatically, including health checks and task operations. The basics of ASGI, Uvicorn, asynchronous execution, dependencies, and application lifespan were also covered.
+
+### Week 3, Database Integration and Management
+
+#### Main objective of Week 3:
+To understand database integration and management by connecting the TaskFlow backend to PostgreSQL and MongoDB, while learning how to manage database structures and relationships.
+
+#### Tools and Technologies introduced on Week 3:
+- Docker and Docker Compose
+- PostgreSQL
+- SQLAlchemy
+- Alembic
+- MongoDB
+- PyMongo
+- DBeaver
+- MongoDB Compass
+
+#### Practical work of Week 3:
+During Week 3, PostgreSQL and MongoDB were configured using Docker Compose to provide separate database services for the TaskFlow application.
+
+SQLAlchemy was integrated with FastAPI to handle communication with PostgreSQL. Database models were created for users, tasks, projects, and memberships, with relationships established using primary keys, foreign keys, and SQLAlchemy relationships.
+
+Alembic was introduced to manage database schema changes through migrations. Initial migrations were created and applied to generate the required tables and relationships in PostgreSQL.
+
+MongoDB was integrated using PyMongo to store task activity and audit records separately from the main application data. Basic MongoDB operations were explored, including inserting, retrieving, updating, and deleting documents, as well as using filters and indexes.
+
+Database health checks were also implemented through the **"/health"** endpoint to verify PostgreSQL and MongoDB connectivity and report their individual statuses.
